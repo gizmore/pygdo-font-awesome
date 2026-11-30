@@ -15,10 +15,8 @@ class module_icon_fa(GDO_Module):
         super().__init__()
         self._license = 'Font Awesome Free License'
 
-    def gdo_licenses(self) -> list[str]:
-        return [
-            'node_modules/@fortawesome/fontawesome-free/LICENSE.txt',
-        ]
+    def gdo_licenses(self) -> dict[str, str]:
+        return {'Font Awesome Free': 'node_modules/@fortawesome/fontawesome-free/LICENSE.txt'}
 
     def gdo_module_config(self) -> list[GDT]:
         return [
