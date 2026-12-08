@@ -1,8 +1,8 @@
 from functools import lru_cache
 
+from gdo.base.ModuleLoader import ModuleLoader
 from gdo.base.Render import Mode
 from gdo.base.Trans import t
-from gdo.base.Util import module_config_var
 from gdo.ui.IconProvider import IconProvider
 
 
@@ -161,5 +161,11 @@ class IconFA(IconProvider):
         size = f" font-size: {size};" if size else ""
         style = (color + size).strip()
         style = f' style="{style}"' if style else ''
-        fas = 'fab' if name in ('youtube', 'whatsapp') else module_config_var('icon_fa', 'fa_style')
+        fas = 'fab' if name in ('youtube', 'whatsapp') else cls.configured_style()
         return f'<span class="gdt-icon gdt-fa-icon"{style}><i {alt} class="{fas} fa-{ico}"></i></span>'
+
+    @staticmethod
+    def configured_style() -> str:
+        # A registered provider can outlive the loader that loaded its module.
+        module = ModuleLoader.instance().get_module('icon_fa')
+        return (module.cfg_fa_style() or 'fas') if module is not None else 'fas'
